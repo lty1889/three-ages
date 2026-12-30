@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Ages — a council of your selves</title>
+<meta name="description" content="Ask one real-life question and hear your 17-year-old, 38-year-old and 80-year-old selves answer it together. Sign in with Pollinations and pay from your own balance; quest credit works.">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">17·38·80</span>
+    <span class="brand-name">Three Ages</span>
+  </div>
+  <polli-connect budget="1" expiry="7" models="openai/gpt-5.4-nano"></polli-connect>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>One question.<br>Three of you answer.</h1>
+    <p class="lede">
+      Bring a real-life decision. Your imagined 17-year-old self speaks first,
+      your 38-year-old self pushes back, and your 80-year-old self has the last
+      word — then the table names where they agree, where they split, and one
+      small step for this week.
+    </p>
+    <p class="billing">
+      Sign in with Pollinations and each voice is billed to your own balance
+      (quest credit works; a full council costs a fraction of a cent).
+      Nothing you type is stored anywhere.
+    </p>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-heading">
+    <h2 id="ask-heading" class="visually-hidden">Ask the council</h2>
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3" maxlength="320"
+      placeholder="Should I take the job in another city, even though it means leaving everyone I know?"></textarea>
+    <div class="row between">
+      <span class="hint" id="question-count">0 / 320</span>
+      <span class="hint" id="connect-hint">Connect your Pollinations account (top right) to convene a live council.</span>
+    </div>
+
+    <label for="context">Context <span class="optional">(optional)</span></label>
+    <input id="context" type="text" maxlength="240"
+      placeholder="One line that changes the answer — money, timing, who else it touches…">
+    <div class="row between">
+      <span class="hint" id="context-count">0 / 240</span>
+    </div>
+
+    <div class="chips" id="chips" aria-label="Example questions"></div>
+
+    <div class="row actions">
+      <button id="run" class="primary" type="button">Convene the council</button>
+      <button id="sample" class="ghost" type="button">See a sample council</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div class="timeline" id="timeline"></div>
+    <article class="verdict" id="verdict" hidden>
+      <h2>The table closes</h2>
+      <dl>
+        <dt>Where all three agree</dt>
+        <dd id="verdict-agree"></dd>
+        <dt>Where they split</dt>
+        <dd id="verdict-split"></dd>
+        <dt>One step this week</dt>
+        <dd id="verdict-step"></dd>
+      </dl>
+      <blockquote id="verdict-line"></blockquote>
+      <div class="row actions">
+        <button id="copy" class="ghost" type="button">Copy transcript</button>
+        <button id="again" class="ghost" type="button">Ask another question</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Three Ages is a thinking toy, not advice from a professional. For medical,
+    legal or financial decisions, talk to a qualified human.
+  </p>
+  <a href="https://pollinations.ai/?ref=badge">
+    <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+         alt="Made with pollinations.ai" height="28">
+  </a>
+</footer>
+</body>
+</html>
